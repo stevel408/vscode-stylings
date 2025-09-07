@@ -12,6 +12,64 @@ This project demonstrates how to customize VS Code's appearance and markdown ren
 
 *The screenshots show VS Code with both custom themes applied, displaying the editor with syntax highlighting and the markdown preview with custom heading colors and code styling.*
 
+## How to Use
+
+1. **Clone or copy the files** to your project directory
+2. **Open the project in VS Code**
+3. **Activate a theme** by running `./switch-theme.sh warm` (or `cool`) - this creates the active settings file
+4. **Reload VS Code window** (`Cmd+R` or `Ctrl+R`) to apply the theme
+5. **View markdown files** to see the custom styling in the preview pane
+
+## Switching Between Themes
+
+### Option 1: Using the Switch Script (Recommended)
+
+The project includes a convenient script to switch between themes:
+
+```bash
+# Check current theme
+./switch-theme.sh
+
+# Switch to warm theme
+./switch-theme.sh warm
+
+# Switch to cool theme  
+./switch-theme.sh cool
+```
+
+After switching, reload your VS Code window (`Cmd+R` on Mac, `Ctrl+R` on Windows/Linux) to see the changes.
+
+### Option 2: Manual Switching
+
+You can also manually switch themes by copying the appropriate configuration:
+
+**To switch to cool theme:**
+```bash
+cp .vscode/settings-cool.json .vscode/settings.json
+```
+
+**To switch to warm theme:**
+```bash
+cp .vscode/settings-warm.json .vscode/settings.json
+```
+
+### Option 3: VS Code Settings UI
+
+For temporary theme switching during your session:
+1. Open VS Code settings (`Cmd+,` or `Ctrl+,`)
+2. Search for "workbench color customizations"
+3. Edit the JSON directly in the settings UI
+
+## Available Themes
+
+This project includes two contrasting themes that you can easily switch between:
+
+### 🔴 Warm Theme (Default)
+A cozy, warm-toned theme with reddish-brown colors - perfect for extended coding sessions.
+
+### 🔵 Cool Theme
+A crisp, cool-toned theme with blue and cyan colors - great for focused work and readability.
+
 ## Files Overview
 
 ### `.vscode/settings.json`
@@ -25,16 +83,6 @@ Cool theme configuration with blue and cyan tones - crisp and focused for produc
 
 ### `.vscode/md-styles.css`
 Custom CSS styles for markdown preview rendering in VS Code. Works with both themes.
-
-## Available Themes
-
-This project includes two contrasting themes that you can easily switch between:
-
-### 🔴 Warm Theme (Default)
-A cozy, warm-toned theme with reddish-brown colors - perfect for extended coding sessions.
-
-### 🔵 Cool Theme
-A crisp, cool-toned theme with blue and cyan colors - great for focused work and readability.
 
 ## Color Scheme Customization
 
@@ -89,54 +137,6 @@ The CSS includes commented-out code for automatic heading numbering:
 - Uses CSS counters to track heading levels
 - Can be enabled by uncommenting the relevant CSS rules
 
-## How to Use
-
-1. **Clone or copy the files** to your project directory
-2. **Open the project in VS Code**
-3. **Activate a theme** by running `./switch-theme.sh warm` (or `cool`) - this creates the active settings file
-4. **Reload VS Code window** (`Cmd+R` or `Ctrl+R`) to apply the theme
-5. **View markdown files** to see the custom styling in the preview pane
-
-## Switching Between Themes
-
-### Option 1: Using the Switch Script (Recommended)
-
-The project includes a convenient script to switch between themes:
-
-```bash
-# Check current theme
-./switch-theme.sh
-
-# Switch to warm theme
-./switch-theme.sh warm
-
-# Switch to cool theme  
-./switch-theme.sh cool
-```
-
-After switching, reload your VS Code window (`Cmd+R` on Mac, `Ctrl+R` on Windows/Linux) to see the changes.
-
-### Option 2: Manual Switching
-
-You can also manually switch themes by copying the appropriate configuration:
-
-**To switch to cool theme:**
-```bash
-cp .vscode/settings-cool.json .vscode/settings.json
-```
-
-**To switch to warm theme:**
-```bash
-cp .vscode/settings-warm.json .vscode/settings.json
-```
-
-### Option 3: VS Code Settings UI
-
-For temporary theme switching during your session:
-1. Open VS Code settings (`Cmd+,` or `Ctrl+,`)
-2. Search for "workbench color customizations"
-3. Edit the JSON directly in the settings UI
-
 ## File Structure
 ```
 your-project/
@@ -145,11 +145,20 @@ your-project/
 │   ├── settings-warm.json    # Warm theme configuration (source)
 │   ├── settings-cool.json    # Cool theme configuration (source)
 │   └── md-styles.css         # Custom markdown styles
+├── .gitignore               # Ignores settings.json to prevent theme switching commits
 ├── switch-theme.sh          # Theme switching script
 ├── screenshot-warm.png      # Warm theme preview
 ├── screenshot-cool.png      # Cool theme preview
 └── README.md               # This documentation
 ```
+
+## Git Integration
+
+The project uses a clever approach to handle theme switching with git:
+- **Theme source files** (settings-warm.json, settings-cool.json) are tracked in git
+- **Active settings file** (settings.json) is ignored by git via .gitignore
+- **Theme switching** copies from source files to the active file without creating git changes
+- **New users** get the warm theme by default when they first run the switch script
 
 ## Customization
 
