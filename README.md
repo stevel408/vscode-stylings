@@ -4,22 +4,42 @@ This project demonstrates how to customize VS Code's appearance and markdown ren
 
 ## Preview
 
-![VS Code with custom styling applied](screenshot.png)
+### 🔴 Warm Theme
+![VS Code with warm theme applied](screenshot-warm.png)
 
-*The screenshot shows VS Code with the custom warm-toned theme applied, displaying both the editor with syntax highlighting and the markdown preview with custom heading colors and code styling.*
+### 🔵 Cool Theme  
+![VS Code with cool theme applied](screenshot-cool.png)
+
+*The screenshots show VS Code with both custom themes applied, displaying the editor with syntax highlighting and the markdown preview with custom heading colors and code styling.*
 
 ## Files Overview
 
 ### `.vscode/settings.json`
-The main configuration file that customizes VS Code's color scheme and markdown rendering settings.
+The active VS Code configuration file. This gets overwritten when switching themes and is ignored by git to prevent unwanted commits.
+
+### `.vscode/settings-warm.json`
+Warm theme configuration with reddish-brown tones - cozy and comfortable for extended coding sessions.
+
+### `.vscode/settings-cool.json`
+Cool theme configuration with blue and cyan tones - crisp and focused for productivity.
 
 ### `.vscode/md-styles.css`
-Custom CSS styles for markdown preview rendering in VS Code.
+Custom CSS styles for markdown preview rendering in VS Code. Works with both themes.
+
+## Available Themes
+
+This project includes two contrasting themes that you can easily switch between:
+
+### 🔴 Warm Theme (Default)
+A cozy, warm-toned theme with reddish-brown colors - perfect for extended coding sessions.
+
+### 🔵 Cool Theme
+A crisp, cool-toned theme with blue and cyan colors - great for focused work and readability.
 
 ## Color Scheme Customization
 
-### Editor Colors
-The configuration applies a dark theme with warm, reddish-brown tones:
+### Warm Theme - Editor Colors
+The warm configuration applies a dark theme with reddish-brown tones:
 
 - **Background**: `#361b1a` (dark reddish-brown)
 - **Foreground**: `#a9b1d6` (light blue-gray text)
@@ -27,13 +47,30 @@ The configuration applies a dark theme with warm, reddish-brown tones:
 - **Selection**: `#515c7e` (purple-gray highlight)
 - **Current line**: `#292e42` (subtle dark blue highlight)
 
-### Interface Colors
+### Cool Theme - Editor Colors
+The cool configuration applies a dark theme with blue and cyan tones:
+
+- **Background**: `#1a1f36` (dark navy blue)
+- **Foreground**: `#a9d6e5` (light cyan text)
+- **Line numbers**: `#5c7a89` (muted blue-gray)
+- **Selection**: `#4a6584` (steel blue highlight)
+- **Current line**: `#252d42` (subtle dark blue highlight)
+
+### Warm Theme - Interface Colors
 - **Sidebar/Activity Bar**: `#45231f` (medium reddish-brown)
 - **Title Bar**: `#85432f` (lighter brown when active)
 - **Status Bar**: `#45231f` (matches sidebar)
 - **Tabs**: Active tabs use `#45231f`, inactive tabs use `#361b1a`
 - **Panel**: `#45231f` (matches sidebar)
 - **Terminal text**: `#1ad355` (bright green)
+
+### Cool Theme - Interface Colors
+- **Sidebar/Activity Bar**: `#1f2d45` (medium navy blue)
+- **Title Bar**: `#2f4f6f` (steel blue when active)
+- **Status Bar**: `#1f2d45` (matches sidebar)
+- **Tabs**: Active tabs use `#1f2d45`, inactive tabs use `#1a1f36`
+- **Panel**: `#1f2d45` (matches sidebar)
+- **Terminal text**: `#55d3ff` (bright cyan)
 
 ## Markdown Styling
 
@@ -55,16 +92,63 @@ The CSS includes commented-out code for automatic heading numbering:
 ## How to Use
 
 1. **Clone or copy the files** to your project directory
-2. **Open the project in VS Code** - the settings will automatically apply to this workspace
-3. **View markdown files** to see the custom styling in the preview pane
+2. **Open the project in VS Code**
+3. **Activate a theme** by running `./switch-theme.sh warm` (or `cool`) - this creates the active settings file
+4. **Reload VS Code window** (`Cmd+R` or `Ctrl+R`) to apply the theme
+5. **View markdown files** to see the custom styling in the preview pane
+
+## Switching Between Themes
+
+### Option 1: Using the Switch Script (Recommended)
+
+The project includes a convenient script to switch between themes:
+
+```bash
+# Check current theme
+./switch-theme.sh
+
+# Switch to warm theme
+./switch-theme.sh warm
+
+# Switch to cool theme  
+./switch-theme.sh cool
+```
+
+After switching, reload your VS Code window (`Cmd+R` on Mac, `Ctrl+R` on Windows/Linux) to see the changes.
+
+### Option 2: Manual Switching
+
+You can also manually switch themes by copying the appropriate configuration:
+
+**To switch to cool theme:**
+```bash
+cp .vscode/settings-cool.json .vscode/settings.json
+```
+
+**To switch to warm theme:**
+```bash
+cp .vscode/settings-warm.json .vscode/settings.json
+```
+
+### Option 3: VS Code Settings UI
+
+For temporary theme switching during your session:
+1. Open VS Code settings (`Cmd+,` or `Ctrl+,`)
+2. Search for "workbench color customizations"
+3. Edit the JSON directly in the settings UI
 
 ## File Structure
 ```
 your-project/
 ├── .vscode/
-│   ├── settings.json     # VS Code workspace settings
-│   └── md-styles.css     # Custom markdown styles
-└── README.md            # This documentation
+│   ├── settings.json         # Active settings (gets overwritten by theme switching)
+│   ├── settings-warm.json    # Warm theme configuration (source)
+│   ├── settings-cool.json    # Cool theme configuration (source)
+│   └── md-styles.css         # Custom markdown styles
+├── switch-theme.sh          # Theme switching script
+├── screenshot-warm.png      # Warm theme preview
+├── screenshot-cool.png      # Cool theme preview
+└── README.md               # This documentation
 ```
 
 ## Customization

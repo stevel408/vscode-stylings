@@ -13,7 +13,7 @@
         "tab.activeBackground": "#45231f",
         "tab.inactiveBackground": "#361b1a",
         "panel.background": "#45231f",
-        "terminal.foreground" : "#1ad355"
+        "terminal.foreground": "#1ad355"
     },
     "markdown.styles": [
         ".vscode/md-styles.css"

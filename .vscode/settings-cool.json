@@ -1,0 +1,21 @@
+{
+    "editor.tabSize": 2,
+    "workbench.colorCustomizations": {
+        "editor.background": "#1a1f36",
+        "editor.foreground": "#a9d6e5",
+        "editorLineNumber.foreground": "#5c7a89",
+        "editor.selectionBackground": "#4a6584",
+        "editor.lineHighlightBackground": "#252d42",
+        "sideBar.background": "#1f2d45",
+        "activityBar.background": "#1f2d45",
+        "titleBar.activeBackground": "#2f4f6f",
+        "statusBar.background": "#1f2d45",
+        "tab.activeBackground": "#1f2d45",
+        "tab.inactiveBackground": "#1a1f36",
+        "panel.background": "#1f2d45",
+        "terminal.foreground": "#55d3ff"
+    },
+    "markdown.styles": [
+        ".vscode/md-styles.css"
+    ]
+}
