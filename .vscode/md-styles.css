@@ -1,0 +1,37 @@
+.markdown-body    { counter-reset: h1counter; }
+
+/* CSS color groups: https://www.w3schools.com/colors/colors_groups.asp */
+.markdown-body h1 { 
+    /* counter-reset: h2counter;  */
+    color: lightsalmon
+}
+
+.markdown-body h2 { 
+    /* counter-reset: h3counter;  */
+    color: salmon;
+}
+
+.markdown-body h3 { 
+    /* counter-reset: h4counter;  */
+    color: indianred;
+}
+
+/* Enable the following if you need auto numbering of headings */
+/* .markdown-body h1::before { */
+    /* counter-increment: h1counter; */
+    /* content: counter(h1counter) " "; */
+/* } */
+
+/* .markdown-body h2::before {
+    counter-increment: h2counter;
+    content: counter(h1counter) "." counter(h2counter) " ";
+}
+
+.markdown-body h3::before {
+    counter-increment: h3counter;
+    content: counter(h1counter) "." counter(h2counter)"." counter(h3counter) " ";
+} */
+
+.markdown-body code {
+    color: lightgreen
+}
